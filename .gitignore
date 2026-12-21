@@ -7,3 +7,4 @@ android/build/
 *.jks
 google-services.json
 secrets
+.idea/

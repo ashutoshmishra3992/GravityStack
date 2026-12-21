@@ -35,10 +35,27 @@ The GDScript singletons already auto-detect these native singletons and enforce 
 - Download the Godot 4.x compatible Poing Studios AdMob plugin into `addons/admob/` and enable it in **Project -> Project Settings -> Plugins**.
 - Replace test IDs in `src/autoload/ad_manager.gd` with your live AdMob App/Ad Unit IDs before release.
 
-### Firebase Analytics Setup
-- Register `com.appsnweb.gravitystack` in Firebase Console.
-- Place downloaded `google-services.json` in `android/build/` (gitignored).
-- Bundle the Firebase Analytics Godot 4 Android plugin `.aar` in `addons/` and enable it in the Android export preset.
+### Firebase Analytics Setup (Completed)
+- **Project**: `GravityStack` (`gravitystack-10c69`) linked via `.firebaserc`.
+- **Registered Android App**: `com.appsnweb.gravitystack` (`appId: 1:149617092165:android:6eed6fd6f6b88ff3fce52c`) with release SHA-1 & SHA-256 registered.
+- **Config File**: Downloaded to `android/build/google-services.json` (gitignored).
+- **Gradle & BoM**: `com.google.gms.google-services` (`4.6.0`) + `com.google.firebase:firebase-bom:35.3.0` + `com.google.firebase:firebase-analytics`.
+- **Native Godot v2 Bridge**: `android/build/src/main/java/com/appsnweb/gravitystack/firebase/FirebaseAnalyticsPlugin.java` (registered in `android/build/src/main/AndroidManifest.xml` as `org.godotengine.plugin.v2.FirebaseAnalytics`).
+- Written in plain Java to avoid Kotlin metadata mismatches with Godot 4.8's `kotlinVersion: 2.1.21`.
+- Reference backup kept at `android/plugins/FirebaseAnalyticsPlugin.java` so it survives template regeneration.
+
+#### Verify Live Events in Firebase DebugView
+```powershell
+adb shell setprop debug.firebase.analytics.app com.appsnweb.gravitystack
+adb shell setprop log.tag.FA VERBOSE
+adb shell setprop log.tag.FA-SVC VERBOSE
+adb logcat -v time -s FA FA-SVC
+```
+Then open: `https://console.firebase.google.com/u/0/project/gravitystack-10c69/analytics/debugview`
+When done testing, disable debug mode:
+```powershell
+adb shell setprop debug.firebase.analytics.app .none.
+```
 
 ### Google Play Billing Setup
 - Install the official Godot 4 `GodotGooglePlayBilling` plugin `.aar` into `addons/`.

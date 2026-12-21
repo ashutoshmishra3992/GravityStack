@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://danger_zone_001"]
+
+[ext_resource type="Script" path="res://src/gameplay/danger_zone.gd" id="1_dz"]
+
+[sub_resource type="RectangleShape2D" id="Rect_danger"]
+size = Vector2(580, 120)
+
+[node name="DangerZone" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_dz")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("Rect_danger")

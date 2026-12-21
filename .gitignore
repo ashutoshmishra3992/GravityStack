@@ -1,0 +1,9 @@
+.godot/
+build/
+*.import
+*.translation
+android/build/
+*.keystore
+*.jks
+google-services.json
+secrets

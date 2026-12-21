@@ -1,0 +1,98 @@
+[gd_scene load_steps=15 format=3 uid="uid://main_scene_001"]
+
+[ext_resource type="Script" path="res://src/gameplay/main.gd" id="1_main"]
+[ext_resource type="Shader" path="res://src/shaders/background.gdshader" id="2_bgshader"]
+[ext_resource type="PackedScene" path="res://scenes/Container.tscn" id="3_cont"]
+[ext_resource type="PackedScene" path="res://scenes/DangerZone.tscn" id="4_dz"]
+[ext_resource type="Script" path="res://src/gameplay/drop_guide.gd" id="5_guide"]
+[ext_resource type="Script" path="res://src/vfx/fx_pool.gd" id="6_fx"]
+[ext_resource type="Script" path="res://src/ui/safe_area_adapter.gd" id="7_safe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MenuOverlay.tscn" id="9_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseOverlay.tscn" id="10_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameOverOverlay.tscn" id="11_go"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ThemeShopOverlay.tscn" id="12_shop"]
+[ext_resource type="Script" path="res://src/ui/tutorial_coach.gd" id="13_coach"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HowToPlayOverlay.tscn" id="14_htp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_bgshader")
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="BackgroundRect" type="ColorRect" parent="BackgroundLayer"]
+material = SubResource("ShaderMaterial_bg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(360, 640)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Container" parent="World" instance=ExtResource("3_cont")]
+position = Vector2(360, 1020)
+
+[node name="DangerZone" parent="World" instance=ExtResource("4_dz")]
+position = Vector2(360, 406)
+z_index = 4
+
+[node name="DropGuide" type="Node2D" parent="World"]
+z_index = 1
+script = ExtResource("5_guide")
+
+[node name="Orbs" type="Node2D" parent="World"]
+z_index = 3
+
+[node name="FXPool" type="Node2D" parent="World"]
+script = ExtResource("6_fx")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SafeArea" type="MarginContainer" parent="UILayer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_safe")
+
+[node name="HUD" parent="UILayer/SafeArea" instance=ExtResource("8_hud")]
+visible = false
+layout_mode = 2
+
+[node name="MenuOverlay" parent="UILayer/SafeArea" instance=ExtResource("9_menu")]
+layout_mode = 2
+
+[node name="PauseOverlay" parent="UILayer/SafeArea" instance=ExtResource("10_pause")]
+visible = false
+layout_mode = 2
+
+[node name="GameOverOverlay" parent="UILayer/SafeArea" instance=ExtResource("11_go")]
+visible = false
+layout_mode = 2
+
+[node name="ThemeShopOverlay" parent="UILayer/SafeArea" instance=ExtResource("12_shop")]
+visible = false
+layout_mode = 2
+
+[node name="TutorialCoach" type="Control" parent="UILayer/SafeArea"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("13_coach")
+
+[node name="HowToPlayOverlay" parent="UILayer/SafeArea" instance=ExtResource("14_htp")]
+visible = false
+layout_mode = 2
